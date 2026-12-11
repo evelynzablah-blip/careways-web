@@ -13,6 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     { href: "/admin", label: dict.nav.dashboard },
     { href: "/admin/posts", label: dict.nav.posts },
     { href: "/admin/reports", label: dict.nav.reports },
+    { href: "/admin/articles", label: dict.nav.articles },
     { href: "/admin/media", label: dict.nav.media },
     { href: "/admin/team", label: dict.nav.team },
     { href: "/admin/partners", label: dict.nav.partners },

@@ -40,6 +40,8 @@ export async function saveReport(_: SaveState, formData: FormData): Promise<Save
     date_note: optStr(formData, "date_note"),
     country_codes: list(formData, "country_codes"),
     cover_image_path: optStr(formData, "cover_image_path"),
+    cover_alt_en: optStr(formData, "cover_alt_en"),
+    cover_alt_es: optStr(formData, "cover_alt_es"),
     pdf_path: optStr(formData, "pdf_path"),
     ...resolvePublishing(intent, current),
   };

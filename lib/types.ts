@@ -15,6 +15,8 @@ export interface Post {
   cover_alt_en: string | null;
   cover_alt_es: string | null;
   category: string | null;
+  /** Original public link (e.g. the Constant Contact campaign). Internal reference only. */
+  source_url?: string | null;
   country_codes: string[];
   author_name: string | null;
   status: Status;
@@ -41,6 +43,8 @@ export interface MissionReport {
   date_note: string | null;
   country_codes: string[];
   cover_image_path: string | null;
+  cover_alt_en?: string | null;
+  cover_alt_es?: string | null;
   /** Path inside the "documents" Storage bucket. */
   pdf_path: string | null;
   /** Original public URL the PDF was copied from (used only before migration). */
@@ -49,6 +53,48 @@ export interface MissionReport {
   published_at: string | null;
   created_at: string;
   updated_at: string;
+}
+
+/** Professional article (citation). Titles are never translated. */
+export interface Article {
+  id: string;
+  slug: string;
+  title: string;
+  authors: string | null;
+  journal: string | null;
+  year: number | null;
+  citation: string | null;
+  url: string | null;
+  doi: string | null;
+  country_codes: string[];
+  status: Status;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type SocialType = "missions" | "updates" | "articles";
+
+/** One card in /news: a newsletter, an update or an article. */
+export interface SocialItem {
+  key: string;
+  type: SocialType;
+  title: string;
+  /** ISO date used for ordering and the year groups. */
+  date: string;
+  dateNote: boolean;
+  countries: string[];
+  excerpt: string;
+  cover: string | null;
+  coverAlt: string;
+  /** Internal path for missions/updates, external URL for articles (or null). */
+  href: string | null;
+  external: boolean;
+  pdf: string | null;
+  /** Articles only. */
+  authors?: string | null;
+  journal?: string | null;
+  citation?: string | null;
 }
 
 export interface TeamMember {

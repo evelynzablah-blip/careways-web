@@ -9,6 +9,7 @@
  *    files are downloaded from their original public URL first.
  * 2. Upserts team members, map pins, sponsors and mission reports from
  *    content/seed/*.ts (the same data the preview shows without Supabase).
+ *    Mission reports always enter as drafts: Evelyn publishes them from /admin.
  * 3. Inserts default site settings that do not exist yet.
  *
  * Requires NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY
@@ -54,7 +55,18 @@ async function ensureLocal(file: string, sourceUrl: string) {
   return local;
 }
 
+async function existsInStorage(storagePath: string) {
+  const dir = path.posix.dirname(storagePath);
+  const name = path.posix.basename(storagePath);
+  const { data } = await db.storage.from("documents").list(dir === "." ? "" : dir, { search: name, limit: 100 });
+  return (data ?? []).some((f) => f.name === name);
+}
+
 async function uploadPdf(storagePath: string, sourceUrl: string) {
+  if (!force && (await existsInStorage(storagePath))) {
+    console.log(`  = ${storagePath} (already in Storage)`);
+    return;
+  }
   const file = path.basename(storagePath);
   const local = await ensureLocal(file, sourceUrl);
   const body = readFileSync(local);
@@ -82,7 +94,11 @@ async function main() {
   console.log("2/3 Content rows");
   await upsert("team_members", seedTeam.map(strip), "slug");
   await upsert("map_locations", seedMapLocations.map(strip), "slug");
-  await upsert("mission_reports", seedReports.map(strip), "slug");
+  await upsert(
+    "mission_reports",
+    seedReports.map((r) => ({ ...strip(r), status: "draft", published_at: null })),
+    "slug",
+  );
 
   // partners has no natural unique key: insert only names that are missing.
   const { data: existing } = await db.from("partners").select("name");

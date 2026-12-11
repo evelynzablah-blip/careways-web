@@ -255,7 +255,8 @@ export const seedReports: MissionReport[] = issues
     date_note: i.dateNote ?? null,
     country_codes: i.countries,
     cover_image_path: null,
-    pdf_path: `newsletters/${i.file}`,
+    // Already in the "documents" bucket, copied there with the original file name.
+    pdf_path: `operationairway/newsletters/${i.source.split("/").pop()}`,
     source_url: i.source,
     status: "published" as const,
     published_at: `${i.date}T12:00:00Z`,

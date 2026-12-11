@@ -60,3 +60,6 @@ next-env.d.ts
 # local-only material (not needed by the site)
 /migration-assets/pdfs/
 /careways-prompt-diseno.md
+
+# Text and photos of publications (names of donors and patients): only in Supabase, never in Git
+/content/social/local/
