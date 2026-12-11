@@ -85,6 +85,12 @@ export function ReportForm({
             </div>
             <CountryCheckboxes options={countries} selected={report?.country_codes ?? []} dict={dict} />
             <FileUpload name="cover_image_path" bucket="media" folder="reports" defaultPath={report?.cover_image_path} label={f.cover} dict={dict} />
+            <Field label={`${f.coverAlt} (EN)`}>
+              <input name="cover_alt_en" defaultValue={report?.cover_alt_en ?? ""} className={inputClass} />
+            </Field>
+            <Field label={`${f.coverAlt} (ES)`}>
+              <input name="cover_alt_es" defaultValue={report?.cover_alt_es ?? ""} className={inputClass} />
+            </Field>
             <Field label={dict.common.slug} hint={dict.common.slugHint}>
               <input name="slug" defaultValue={report?.slug ?? ""} pattern="[a-z0-9]+(-[a-z0-9]+)*" className={`${inputClass} font-mono text-sm`} />
             </Field>

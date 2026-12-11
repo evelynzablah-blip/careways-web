@@ -30,12 +30,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* 1. Definition + mission + shortcuts, all above the fold */}
       <header className="relative overflow-hidden bg-gradient-to-b from-sky-50 to-white">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mint/70 blur-3xl" />
-        <Container className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <Container className="relative grid gap-8 pb-8 pt-10 md:pb-10 md:pt-14 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-12">
           <div>
             <Eyebrow>{t("title")}</Eyebrow>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">CareWays Collaborative</h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted sm:text-xl">{copy.definition}</p>
-            <nav aria-label={t("title")} className="mt-8 flex flex-wrap gap-3">
+            <h1 className="cw-display mt-3 text-balance text-[2.25rem] leading-[1.1] text-primary md:text-[3rem]">CareWays Collaborative</h1>
+            <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-on-surface-variant">{copy.definition}</p>
+            <nav aria-label={t("title")} className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href="/team" variant="primary">
                 {t("meetTeam")}
               </ButtonLink>
@@ -47,15 +47,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               </ButtonLink>
             </nav>
           </div>
-          <div className="rounded-[var(--radius-card)] bg-navy p-8 text-white shadow-[var(--shadow-card)]">
+          <div className="rounded-[var(--radius-card)] bg-navy p-6 text-white shadow-[var(--shadow-card)] md:p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal">{t("missionLabel")}</p>
-            <p className="mt-3 text-2xl font-semibold leading-snug">{copy.mission}</p>
+            <p className="cw-display mt-3 text-xl leading-snug md:text-[1.6rem]">{copy.mission}</p>
           </div>
         </Container>
       </header>
 
       {/* 2. Facts at a glance */}
-      <Section labelledBy="facts-title" className="pt-6 sm:pt-10">
+      <Section labelledBy="facts-title" className="pt-2 md:pt-4">
         <Container>
           <h2 id="facts-title" className="sr-only">
             {t("factsTitle")}
@@ -74,7 +74,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       {/* 3. Partners map */}
       <Section id="partners" tone="sky" labelledBy="partners-title">
         <Container>
-          <h2 id="partners-title" className="text-3xl font-extrabold text-navy sm:text-4xl">
+          <h2 id="partners-title" className="cw-display text-[1.75rem] leading-tight text-primary md:text-[2.25rem]">
             {t("partnersTitle")}
           </h2>
           <p className="mt-3 max-w-3xl text-lg text-muted">{copy.partnersIntro}</p>
@@ -84,11 +84,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </Container>
       </Section>
 
-      {/* 4. Founding story — optional reading, broken into short sections */}
+      {/* 4. Founding story: optional reading, broken into short sections */}
       <Section id="story" labelledBy="story-title">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="story-title" className="text-3xl font-extrabold text-navy sm:text-4xl">
+            <h2 id="story-title" className="cw-display text-[1.75rem] leading-tight text-primary md:text-[2.25rem]">
               {t("storyTitle")}
             </h2>
             <Image src="/images/site/blue-hat-baby.jpg" alt="" width={500} height={500} className="mt-6 hidden rounded-[2rem] lg:block" />
@@ -114,7 +114,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <Section id="team" tone="paper" labelledBy="team-title">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="team-title" className="text-3xl font-extrabold text-navy sm:text-4xl">
+            <h2 id="team-title" className="cw-display text-[1.75rem] leading-tight text-primary md:text-[2.25rem]">
               {t("teamTitle")}
             </h2>
             <ButtonLink href="/team" variant="outline">

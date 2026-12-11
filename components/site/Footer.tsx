@@ -40,6 +40,7 @@ export async function Footer({ settings }: { settings: SiteSettings }) {
       id: "f-news",
       title: t("resources"),
       links: [
+        { href: "/news", label: nav("social") },
         { href: "/blog", label: nav("blog") },
         { href: "/newsletters", label: nav("newsletter") },
         { href: "/newsletters#archive", label: t("pdfArchive") },

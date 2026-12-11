@@ -13,14 +13,20 @@ import { cx } from "./ui";
 const localeNames: Record<string, string> = { en: "English", es: "Español" };
 
 /**
- * Main menu = the current careways.world menu, same order and names
- * (HOME · WHO WE ARE · WHAT WE DO · HOW WE DO IT · THE NEED · OUR TEAM · CONTACT),
- * plus Blog and Newsletter (requested by CareWays) before Contact.
+ * Main menu (Dec 2026): Home · About · The Need · Team · Social · Contact.
+ * Social groups newsletters (missions), updates and articles. On desktop its
+ * three tabs appear on hover or keyboard focus (no click needed); on phones
+ * they are always visible under Social inside the menu sheet. The pages that
+ * left the menu (What we do, How we do it, Blog, Newsletters) stay linked
+ * from the footer.
  *
- * Over the home hero the bar is clear (white logo and links). Once the page
- * scrolls, it becomes frosted glass with a soft shadow. The active page is
+ * The logo always keeps its original colors. Over the home hero the bar is a
+ * lighter, more transparent frosted glass so the color logo and navy links stay
+ * legible on the video; once the page scrolls it becomes the standard glass. The active page is
  * marked by a pill that glides between links. < xl: menu button + animated sheet.
  */
+type NavItem = { href: string; label: string; children?: Array<{ href: string; label: string }>; match?: string[] };
+
 export function Header() {
   const t = useTranslations("nav");
   const locale = useLocale();
@@ -30,19 +36,30 @@ export function Header() {
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const nav = [
+  const nav: NavItem[] = [
     { href: "/", label: t("home") },
-    { href: "/about", label: t("whoWeAre") },
-    { href: "/what-we-do", label: t("whatWeDo") },
-    { href: "/how-we-do-it", label: t("howWeDoIt") },
+    { href: "/about", label: t("about") },
     { href: "/the-need", label: t("theNeed") },
     { href: "/team", label: t("team") },
-    { href: "/blog", label: t("blog") },
-    { href: "/newsletters", label: t("newsletter") },
+    {
+      href: "/news",
+      label: t("social"),
+      match: ["/news", "/newsletters", "/blog"],
+      children: [
+        { href: "/news?type=missions", label: t("socialMissions") },
+        { href: "/news?type=updates", label: t("socialUpdates") },
+        { href: "/news?type=articles", label: t("socialArticles") },
+      ],
+    },
     { href: "/contact", label: t("contact") },
   ];
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const under = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (item: string | NavItem) => {
+    const it = typeof item === "string" ? { href: item } : item;
+    if (it.href === "/") return pathname === "/";
+    return (("match" in it && it.match) || [it.href]).some(under);
+  };
   const overHero = pathname === "/" && !scrolled && !open;
 
   useEffect(() => {
@@ -82,7 +99,7 @@ export function Header() {
           className={cx(
             "pointer-events-auto flex items-center justify-between gap-3 rounded-full py-2 pl-4 pr-2 transition-[background-color,box-shadow,border-color] duration-500 sm:py-3 sm:pl-6 sm:pr-3",
             overHero
-              ? "border border-white/15 bg-white/[0.06] backdrop-blur-[6px]"
+              ? "border border-white/40 bg-white/80 shadow-e2 backdrop-blur-md"
               : "cw-glass shadow-e3",
           )}
         >
@@ -94,22 +111,22 @@ export function Header() {
               height={342}
               priority
               sizes="160px"
-              className={cx("h-8 w-auto transition-[filter] duration-500 md:h-9", overHero && "brightness-0 invert")}
+              className="h-8 w-auto md:h-9"
             />
           </Link>
 
           <nav aria-label={t("primary")} className="hidden xl:block">
             <ul className="flex items-center gap-0.5">
               {nav.map((item) => {
-                const active = isActive(item.href);
+                const active = isActive(item);
                 return (
-                  <li key={item.href} className="relative">
+                  <li key={item.href} className={cx("relative", item.children && "group/sub")}>
                     {active && (
                       <m.span
                         layoutId="nav-active"
                         aria-hidden
                         transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                        className={cx("absolute inset-0 rounded-full", overHero ? "bg-white/15 ring-1 ring-white/25" : "bg-ice/70 ring-1 ring-ice")}
+                        className="absolute inset-0 rounded-full bg-ice/70 ring-1 ring-ice"
                       />
                     )}
                     <Link
@@ -117,13 +134,34 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className={cx(
                         "relative inline-flex min-h-10 items-center rounded-full px-3 text-sm transition-colors duration-300",
-                        overHero
-                          ? cx("text-white/85 hover:text-white focus-visible:outline-aqua", active && "font-semibold text-white")
-                          : cx("hover:text-primary", active ? "font-semibold text-primary" : "font-medium text-on-surface-variant"),
+                        "hover:text-primary",
+                        active ? "font-semibold text-primary" : "font-medium text-on-surface-variant",
                       )}
                     >
                       {item.label}
+                      {item.children && (
+                        <svg aria-hidden viewBox="0 0 12 12" className="ml-1 h-3 w-3 opacity-70 transition-transform duration-300 group-hover/sub:rotate-180 group-focus-within/sub:rotate-180">
+                          <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      )}
                     </Link>
+                    {item.children && (
+                      // Hover bridge (pt-2) so the pointer can travel from the link to the panel.
+                      <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility] duration-200 group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-hover/sub:visible group-hover/sub:opacity-100">
+                        <ul className="cw-glass w-56 rounded-2xl p-2 shadow-e4" aria-label={item.label}>
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <Link
+                                href={c.href}
+                                className="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-on-surface hover:bg-ice/70 hover:text-primary"
+                              >
+                                {c.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -132,14 +170,14 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden xl:block">
-              <LanguageToggle locale={locale} label={t("language")} tone={overHero ? "dark" : "light"} />
+              <LanguageToggle locale={locale} label={t("language")} />
             </div>
             <button
               ref={buttonRef}
               type="button"
               className={cx(
                 "inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors xl:hidden",
-                overHero ? "text-white hover:bg-white/15 focus-visible:outline-aqua" : "text-primary hover:bg-surface-low",
+                "text-primary hover:bg-surface-low",
               )}
               aria-expanded={open}
               aria-controls={menuId}
@@ -177,14 +215,25 @@ export function Header() {
                     >
                       <Link
                         href={item.href}
-                        aria-current={isActive(item.href) ? "page" : undefined}
+                        aria-current={isActive(item) ? "page" : undefined}
                         className={cx(
                           "flex min-h-12 items-center rounded-2xl px-4 text-lg transition-colors hover:bg-ice/50",
-                          isActive(item.href) ? "bg-ice/70 font-bold text-primary" : "font-medium text-on-surface",
+                          isActive(item) ? "bg-ice/70 font-bold text-primary" : "font-medium text-on-surface",
                         )}
                       >
                         {item.label}
                       </Link>
+                      {item.children && (
+                        <ul className="mb-1 ml-4 border-l border-outline-variant/50 pl-2">
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <Link href={c.href} className="flex min-h-11 items-center rounded-xl px-3 text-base font-medium text-on-surface-variant hover:bg-ice/50 hover:text-primary">
+                                {c.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </m.li>
                   ))}
                 </m.ul>

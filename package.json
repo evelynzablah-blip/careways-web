@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "migrate": "tsx scripts/migrate-content.ts"
+    "migrate": "tsx scripts/migrate-content.ts",
+    "social:content": "tsx scripts/social-content.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",

@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { countryName, formatDate, localized, localizedList } from "@/lib/localize";
 import { mediaUrl, reportPdfUrl } from "@/lib/storage";
+
+const DEFAULT_COVER = "/images/social/default-cover.jpg";
 import type { Locale, MissionReport, Post, TeamMember } from "@/lib/types";
 
 export async function PostCard({ post, locale }: { post: Post; locale: Locale }) {
@@ -13,11 +15,13 @@ export async function PostCard({ post, locale }: { post: Post; locale: Locale })
   return (
     <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)] ring-1 ring-line">
       <div className="relative aspect-[16/10] bg-sky-50">
-        {img ? (
-          <Image src={img} alt={localized(post, "cover_alt", locale).value} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
-        ) : (
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-sky to-mint" />
-        )}
+        <Image
+          src={img ?? DEFAULT_COVER}
+          alt={img ? localized(post, "cover_alt", locale).value || title : ""}
+          fill
+          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          className="object-cover"
+        />
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700">
@@ -45,8 +49,19 @@ export async function ReportCard({ report, locale }: { report: MissionReport; lo
   const title = localized(report, "title", locale).value;
   const highlights = localizedList(report, "highlights", locale);
   const pdf = reportPdfUrl(report);
+  const img = mediaUrl(report.cover_image_path);
   return (
-    <article className="relative flex flex-col rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] ring-1 ring-line">
+    <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)] ring-1 ring-line">
+      <div className="relative aspect-[16/9] bg-sky-50">
+        <Image
+          src={img ?? DEFAULT_COVER}
+          alt={img ? localized(report, "cover_alt", locale).value || title : ""}
+          fill
+          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-teal-700">
@@ -87,13 +102,14 @@ export async function ReportCard({ report, locale }: { report: MissionReport; lo
       )}
       <div className="mt-auto flex flex-wrap gap-3 pt-5">
         <Link href={`/newsletters/${report.slug}`} className="text-sm font-semibold text-link hover:underline">
-          {c("readMore")} <span className="sr-only">— {title}</span>
+          {c("readMore")} <span className="sr-only">: {title}</span>
         </Link>
         {pdf && (
           <a href={pdf} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-link hover:underline">
-            {c("downloadPdf")} <span className="sr-only">— {title}</span>
+            {c("downloadPdf")} <span className="sr-only">: {title}</span>
           </a>
         )}
+      </div>
       </div>
     </article>
   );

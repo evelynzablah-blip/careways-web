@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ReportView } from "@/components/site/ReportView";
 import { routing } from "@/i18n/routing";
-import { getReportBySlug, getReports } from "@/lib/data";
+import { DEFAULT_COVER, getRelatedSocial, getReportBySlug, getReports } from "@/lib/data";
 import { localized, localizedList } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
 import { mediaUrl } from "@/lib/storage";
@@ -20,13 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const report = await getReportBySlug(slug);
   if (!report) return {};
   const l = locale as Locale;
-  const title = [report.series, localized(report, "title", l).value].filter(Boolean).join(" — ");
+  const title = [report.series, localized(report, "title", l).value].filter(Boolean).join(", ");
   return pageMetadata({
     locale,
     path: `/newsletters/${slug}`,
     title,
     description: localized(report, "excerpt", l).value || localizedList(report, "highlights", l).join(" · "),
-    image: mediaUrl(report.cover_image_path),
+    image: mediaUrl(report.cover_image_path) ?? DEFAULT_COVER,
+    type: "article",
   });
 }
 
@@ -35,5 +36,6 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const report = await getReportBySlug(slug);
   if (!report) notFound();
-  return <ReportView report={report} locale={locale} />;
+  const related = await getRelatedSocial(locale, { key: `m-${report.id}`, countries: report.country_codes ?? [], date: report.report_date });
+  return <ReportView report={report} locale={locale} related={related} />;
 }

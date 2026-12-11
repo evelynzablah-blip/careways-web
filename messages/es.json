@@ -22,9 +22,13 @@
     "language": "Idioma",
     "switchTo": "English",
     "whoWeAre": "Quiénes somos",
-    "homeAria": "CareWays Collaborative — inicio",
+    "homeAria": "CareWays Collaborative, inicio",
     "primary": "Navegación principal",
-    "newsletter": "Newsletter"
+    "newsletter": "Newsletter",
+    "social": "Novedades",
+    "socialMissions": "Misiones",
+    "socialUpdates": "Updates",
+    "socialArticles": "Artículos"
   },
   "footer": {
     "about": "Quiénes somos",
@@ -182,7 +186,7 @@
     "date": "Fecha",
     "countries": "Países",
     "archiveTitle": "Archivo de PDF",
-    "archiveNote": "Los números 1 a 9 (2018–2021) se publicaron como el newsletter de Operation Airway, el programa del que nació CareWays.",
+    "archiveNote": "Los números 1 a 9 (2018 a 2021) se publicaron como el newsletter de Operation Airway, el programa del que nació CareWays.",
     "pdfMissing": "El PDF aún no está disponible.",
     "openPdf": "Abrir el PDF",
     "dateNote": "Fecha por confirmar"
@@ -232,5 +236,37 @@
   },
   "preview": {
     "banner": "Vista previa: este contenido todavía no está publicado."
+  },
+  "social": {
+    "title": "Novedades",
+    "intro": "Newsletters de misiones, updates e historias, y los artículos profesionales del equipo de CareWays, de lo más reciente a lo más antiguo.",
+    "eyebrow": "CareWays Collaborative",
+    "tabsLabel": "Tipo de publicación",
+    "all": "Todo",
+    "missions": "Misiones",
+    "updates": "Updates",
+    "articles": "Artículos",
+    "country": "País",
+    "year": "Año",
+    "any": "Todos",
+    "clear": "Limpiar filtros",
+    "empty": "Ninguna publicación coincide con estos filtros.",
+    "none": "Las publicaciones vienen en camino. Vuelve pronto.",
+    "latest": "Lo más reciente",
+    "read": "Leer",
+    "readArticle": "Leer el artículo",
+    "noLink": "Sin link público",
+    "pdf": "PDF",
+    "count": "{count, plural, one {# publicación} other {# publicaciones}}",
+    "dateNote": "fecha aproximada",
+    "related": "Sigue leyendo",
+    "supportTitle": "Ayúdanos a seguir formando equipos locales",
+    "supportBody": "Cada misión y cada historia de esta página es posible gracias a quienes donan. Tu aporte ayuda a que los equipos locales atiendan a más niños.",
+    "donate": "Donar",
+    "backToSocial": "Todas las publicaciones",
+    "inThisPublication": "Puntos clave",
+    "downloadPdf": "Descargar PDF",
+    "shareTitle": "Social | CareWays Collaborative",
+    "heroAlt": "Cirujanos y enfermeras alrededor de la mesa de operaciones mientras un compañero filma el procedimiento"
   }
 }

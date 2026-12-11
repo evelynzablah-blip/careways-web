@@ -257,6 +257,15 @@ body {
   width: 100%;
   height: auto;
 }
+.prose-cw figure {
+  margin-block: 2em;
+}
+.prose-cw figcaption {
+  margin-top: 0.6em;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant, #44474e);
+}
 .prose-cw iframe {
   width: 100%;
   aspect-ratio: 16 / 9;

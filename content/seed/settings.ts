@@ -24,6 +24,6 @@ export const defaultSettings: SiteSettings = {
 };
 
 export const supplyDonationPdf = {
-  path: "resources/supply-donation.pdf",
+  path: "careways/other/Supply-Donation.pdf",
   source_url: "https://careways.world/wp-content/uploads/2022/10/Supply-Donation.pdf",
 };
