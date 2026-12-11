@@ -42,6 +42,6 @@
 
 - [x] 6.1 `npm run lint` y `npm run build` pasan
 - [x] 6.2 Revisión local en 1280 px y 375 px de: portada, /about, /the-need, /team, /news con cada pestaña y filtro, un newsletter, un update, /newsletters, /blog y la redirección de /social
-- [ ] 6.3 Un commit por grupo (1 a 5) en la rama `social`, sin rayas largas ni medias en los mensajes
-- [ ] 6.4 Actualizar la Bitácora: hecho, decisiones (vidrio claro, ruta /news, foto elegida) y próximo paso
-- [ ] 6.5 Terminado cuando: todo lo anterior pasa y Evelyn ve los cambios en la vista previa de Vercel
+- [x] 6.3 Un commit por grupo (1 a 5) en la rama `social`, sin rayas largas ni medias en los mensajes
+- [x] 6.4 Actualizar la Bitácora: hecho, decisiones (vidrio claro, ruta /news, foto elegida) y próximo paso
+- [x] 6.5 Terminado cuando: todo lo anterior pasa y Evelyn ve los cambios en la vista previa de Vercel

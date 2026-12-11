@@ -39,7 +39,7 @@
 
 ## 5. Entrega
 
-- [ ] 5.1 Subir la rama `social`, abrir un pull request y esperar la vista previa de Vercel; verificar que la vista previa responde 200 en /en/news
+- [x] 5.1 Subir la rama `social`, abrir un pull request y esperar la vista previa de Vercel; verificar que la vista previa responde 200 en /en/news
 
 ## Workflow follow-up
 
