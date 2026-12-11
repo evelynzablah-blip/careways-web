@@ -30,7 +30,7 @@ export function Section({
     navy: "bg-navy text-white",
   };
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cx("py-16 sm:py-20", tones[tone], className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cx("py-12 md:py-16", tones[tone], className)}>
       {children}
     </section>
   );
@@ -81,27 +81,43 @@ export function ExternalButton({
   );
 }
 
+/**
+ * Compact interior page header (Dec 2026 rhythm pass): Newsreader title at
+ * 36 to 48 px, short supporting lead, tight vertical padding so the first
+ * block of content shows without scrolling. Optional `media` renders on the
+ * right on desktop and above the text on phones.
+ */
 export function PageHeader({
   eyebrow,
   title,
   lead,
   children,
+  media,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   children?: ReactNode;
+  media?: ReactNode;
 }) {
   return (
     <header className="relative overflow-hidden bg-gradient-to-b from-sky-50 to-white">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mint/70 blur-3xl" />
-      <Container className="relative py-14 sm:py-20">
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-navy sm:text-5xl">
-          {title}
-        </h1>
-        {lead && <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl">{lead}</p>}
-        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mint/60 blur-3xl" />
+      <Container
+        className={cx(
+          "relative pb-8 pt-10 md:pb-10 md:pt-14",
+          media ? "grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-center md:gap-10 lg:gap-14" : null,
+        )}
+      >
+        {media && <div className="md:order-2">{media}</div>}
+        <div className="min-w-0">
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          <h1 className="cw-display mt-3 max-w-3xl text-balance text-[2.25rem] leading-[1.1] text-primary md:text-[3rem]">
+            {title}
+          </h1>
+          {lead && <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-on-surface-variant md:text-xl">{lead}</p>}
+          {children && <div className="mt-6 flex flex-wrap gap-3">{children}</div>}
+        </div>
       </Container>
     </header>
   );

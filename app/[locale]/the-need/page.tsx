@@ -14,7 +14,7 @@ function Quote({ text, by }: { text: string; by: string }) {
   return (
     <figure className="rounded-[var(--radius-card)] bg-white p-8 shadow-[var(--shadow-card)] ring-1 ring-line sm:p-10">
       <blockquote className="text-xl font-medium leading-relaxed text-navy sm:text-2xl">“{text}”</blockquote>
-      <figcaption className="mt-5 font-semibold text-teal-700">— {by}</figcaption>
+      <figcaption className="mt-5 font-semibold text-teal-700">{by}</figcaption>
     </figure>
   );
 }
@@ -27,9 +27,9 @@ export default async function TheNeedPage({ params }: { params: Promise<{ locale
 
   return (
     <>
-      <PageHeader eyebrow={nav("theNeed")} title={copy.lead} />
+      <PageHeader eyebrow="CareWays Collaborative" title={nav("theNeed")} lead={copy.lead} />
 
-      <Section tone="navy" className="py-14">
+      <Section tone="navy" className="py-10 md:py-12">
         <Container className="grid gap-5 md:grid-cols-3">
           {copy.stats.map((s) => (
             <StatCard key={s.value} value={s.value} label={s.label} tone="navy" />
@@ -46,7 +46,7 @@ export default async function TheNeedPage({ params }: { params: Promise<{ locale
       <Section labelledBy="gap-title">
         <Container className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <h2 id="gap-title" className="text-3xl font-extrabold text-navy sm:text-4xl">
+            <h2 id="gap-title" className="cw-display text-[1.75rem] leading-tight text-primary md:text-[2.25rem]">
               {copy.gapTitle}
             </h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink">

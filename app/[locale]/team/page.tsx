@@ -22,7 +22,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: L
   return (
     <>
       <PageHeader eyebrow="CareWays Collaborative" title={t("title")} lead={t("intro")} />
-      <Section className="pt-4">
+      <Section className="pt-2 md:pt-4">
         <Container>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
