@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { ArticleView } from "@/components/site/ArticleView";
 import { JsonLd } from "@/components/site/JsonLd";
-import { getPostBySlug, getPublishedPosts } from "@/lib/data";
+import { DEFAULT_COVER, getPostBySlug, getRelatedSocial } from "@/lib/data";
 import { siteUrl } from "@/lib/env";
 import { localized } from "@/lib/localize";
 import { pageMetadata } from "@/lib/seo";
@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: `/blog/${slug}`,
     title: localized(post, "title", locale as Locale).value,
     description: localized(post, "excerpt", locale as Locale).value || undefined,
-    image: mediaUrl(post.cover_image_path),
+    image: mediaUrl(post.cover_image_path) ?? DEFAULT_COVER,
+    type: "article",
   });
 }
 
@@ -30,18 +31,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const all = await getPublishedPosts();
-  const related = all
-    .filter((p) => p.id !== post.id)
-    .map((p) => ({
-      p,
-      score:
-        (p.category && p.category === post.category ? 2 : 0) +
-        p.country_codes.filter((c) => post.country_codes.includes(c)).length,
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map((x) => x.p);
+  const related = await getRelatedSocial(locale, {
+    key: `u-${post.id}`,
+    countries: post.country_codes ?? [],
+    date: (post.published_at ?? post.created_at).slice(0, 10),
+  });
 
   const img = mediaUrl(post.cover_image_path);
 

@@ -53,6 +53,9 @@ const nextConfig: NextConfig = {
       })),
       { source: "/donations/:path*", destination: "/en/donate", permanent: true },
       { source: "/feed", destination: "/en/blog", permanent: true },
+      // Social was renamed News / Novedades (Dec 2026); filters in the query string carry over.
+      { source: "/social", destination: "/en/news", permanent: true },
+      { source: "/:locale(en|es)/social", destination: "/:locale/news", permanent: true },
     ];
   },
   async headers() {
